@@ -1,0 +1,50 @@
+AviVault — Development Walkthrough
+AviVault is a local-first personal website shortcut organizer, portal directory, credential manager, and secure notes application built with an AI Startup / Soft Claymorphic aesthetic.
+
+🌟 Key Accomplishments
+1. Full-Stack Local Architecture
+FastAPI + SQLite Backend: Complete REST API running locally at http://127.0.0.1:8000/api with zero external API calls or cloud dependencies.
+AES-256-GCM Encryption: Data-at-rest encryption for sensitive account usernames, passwords, custom notes, and custom fields.
+React + TypeScript + Vite + Tailwind CSS v4 Frontend: Built with responsive layouts, customizable view density (Grid/List/Compact), dark/light/system theme persistence, and offline PWA capability.
+2. Multi-URL & Multi-Account Shortcuts
+Each shortcut card supports multiple URLs (e.g., Main App, Admin Portal, Staging API).
+Embedded credential management with inline reveal toggle, one-click copy for username and password, and quick launch buttons.
+Custom fields support for storing OTP keys, API tokens, pin codes, and notes.
+3. Tabs & Label Organization
+Interactive workspace tabs with customizable icons and colors.
+Flexible label groupings within tabs and unlabeled shortcut buckets.
+Tab duplication and label duplication support.
+4. Global Command Palette & Fuzzy Search
+Ctrl+K global hotkey triggering fuzzy search across shortcuts, tabs, labels, secure notes, and quick action shortcuts.
+5. Secure Notes & Attachments
+AES-256 encrypted note editor with attachment upload support to local disk (~/.local/share/avivault/attachments).
+6. Password Generator & Local Backup
+Cryptographically strong local password generator with interactive strength score meter.
+JSON Backup export and import system for local vault backups.
+🎥 Visual Demonstration
+AviVault Dashboard Walkthrough
+Review
+AviVault Dashboard Walkthrough
+
+AviVault Interface Screenshot
+Review
+AviVault Interface Screenshot
+
+
+
+🚀 Running the Application
+1. Backend Server
+bash
+python backend/run.py
+(Running on http://127.0.0.1:8000 with database stored at ~/.local/share/avivault/avivault.db)
+
+2. Frontend Development Server
+bash
+npm run dev
+(Running on http://localhost:5173/)
+
+3. Production Build
+bash
+npm run build
+(Distributable SPA output generated in dist/ with zero build errors)
+

@@ -1,0 +1,99 @@
+name: Build Windows Application
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Build Windows Installer (.exe)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: 'x64'
+
+      - name: Display Environment Diagnostic Info
+        shell: powershell
+        run: |
+          Write-Host "=== Diagnostic Information ==="
+          Write-Host "Node version: $(node --version)"
+          Write-Host "NPM version: $(npm --version)"
+          Write-Host "Python version: $(python --version)"
+          Write-Host "Working Directory: $PWD"
+
+      - name: Install Python Dependencies & PyInstaller
+        shell: powershell
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r backend/requirements.txt
+          python -m pip install pyinstaller
+          Write-Host "PyInstaller version: $(pyinstaller --version)"
+
+      - name: Build Standalone Windows Python Backend Executable
+        shell: powershell
+        run: |
+          Write-Host "Building Windows native backend binary with PyInstaller..."
+          pyinstaller --clean backend/avivault-backend.spec --distpath backend_dist
+          
+          if (-not (Test-Path "backend_dist/avivault-backend.exe")) {
+            Write-Error "CRITICAL: Windows backend executable (backend_dist/avivault-backend.exe) was not generated!"
+            exit 1
+          }
+          
+          $backendFile = Get-Item "backend_dist/avivault-backend.exe"
+          Write-Host "Backend Executable Created Successfully:"
+          Write-Host "Path: $($backendFile.FullName)"
+          Write-Host "Size: $([math]::Round($backendFile.Length / 1MB, 2)) MB"
+
+      - name: Install Node Dependencies
+        run: npm ci
+
+      - name: Build Windows Production Package
+        shell: powershell
+        run: |
+          Write-Host "Building Vite frontend & Electron Windows NSIS installer..."
+          npm run electron:build:win
+          
+          $installer = Get-ChildItem -Path release/*.exe -ErrorAction SilentlyContinue
+          if (-not $installer) {
+            Write-Error "CRITICAL: Windows installer .exe was not generated in release/ directory!"
+            exit 1
+          }
+          
+          Write-Host "Windows Installer Generated Successfully:"
+          foreach ($file in $installer) {
+            Write-Host "Installer Path: $($file.FullName)"
+            Write-Host "Installer Size: $([math]::Round($file.Length / 1MB, 2)) MB"
+          }
+
+      - name: Upload Windows Installer Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AviVault-Windows-Installer
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Windows Unpacked Directory Artifact (Debug)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AviVault-Windows-Unpacked
+          path: release/win-unpacked/
+          if-no-files-found: ignore
+          retention-days: 7
