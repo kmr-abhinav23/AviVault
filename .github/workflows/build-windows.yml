@@ -68,7 +68,7 @@ jobs:
         shell: powershell
         run: |
           Write-Host "Building Vite frontend & Electron Windows NSIS installer..."
-          npm run electron:build:win
+          npm run electron:build:win -- --publish never
           
           $installer = Get-ChildItem -Path release/*.exe -ErrorAction SilentlyContinue
           if (-not $installer) {
