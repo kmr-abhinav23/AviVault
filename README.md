@@ -1,32 +1,77 @@
-# React + TypeScript + Vite
+# 🔐 AviVault
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+### Your Personal Shortcut & Credential Vault
 
-Currently, two official plugins are available:
+AviVault is a **local-first personal shortcut organizer, portal directory, and credential vault** designed to keep your frequently used websites, accounts, notes, and credentials organized in one secure and beautiful interface.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built with a modern **React + Vite** frontend, **Python FastAPI** backend, **SQLite** local database, and packaged for **Android, Windows, and Linux**.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the Oxlint configuration
+- 🔐 Secure credential management
+- 🌐 Website and application shortcuts
+- 🗂️ Custom tabs and labels
+- 👤 Multi-account shortcut support
+- ⭐ Favorites
+- 📝 Personal notes
+- 🔎 Fast search
+- 🗑️ Trash / recovery system
+- 🎨 Custom themes and appearance
+- 🎯 Custom icons
+- 🔑 Password generator
+- 💾 Local-first data storage
+- 🔒 Encrypted sensitive information
+- 🖥️ Windows desktop application
+- 🐧 Linux desktop application
+- 📱 Android application
+- ⚡ Fast and lightweight interface
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+---
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## 🖼️ Preview
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+<p align="center">
+  <img src="Screenshot_2026-08-17_21-36-24.png" alt="AviVault Preview" width="900">
+</p>
+
+---
+
+# 📥 Download
+
+Download the latest version of AviVault from the GitHub Releases page.
+
+### 📱 Android
+
+**APK:**  
+[⬇️ Download AviVault for Android](../../releases/latest)
+
+https://drive.google.com/file/d/1BzsC_c8PCHKt_3zqbg5-kehhhZ-A3rqO/view?usp=drive_link
+
+Install the `.apk` file on your Android device.
+
+---
+
+### 🪟 Windows
+
+**Windows Installer (.exe):**  
+[⬇️ Download AviVault for Windows](../../releases/latest)
+
+Recommended for normal Windows installation.
+
+**System:** Windows 10 / 11 — 64-bit
+
+---
+
+### 🐧 Linux
+
+**Debian / Ubuntu `.deb`:**  
+[⬇️ Download AviVault for Linux](../../releases/latest)
+
+https://drive.google.com/file/d/1ruptiDzAl2blvlzKhyfT_U6opO0tmzqT/view?usp=drive_link
+
+Install using:
+
+```bash
+sudo apt install ./AviVault_1.0.0_amd64.deb
